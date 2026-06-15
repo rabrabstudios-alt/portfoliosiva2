@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R Siva Sakthi Bala — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Syne:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ──────────────────────────────────────────
+   DESIGN TOKENS
+   ────────────────────────────────────────── */
+:root {
+  --bg:        #F5F0E7;
+  --surface:   #ECE7DB;
+  --ink:       #1A1714;
+  --mid:       #4A463F;
+  --soft:      #7E7870;
+  --rule:      #D2CCC0;
+  --accent:    #C1380A;
+  --accent-bg: rgba(193,56,10,0.06);
+  --ochre:     #C08B14;
+  --fd: 'Cormorant Garamond', Georgia, serif;
+  --fs: 'Syne', sans-serif;
+  --fb: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ──────────────────────────────────────────
+   RESET + BASE
+   ────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.72;
+  position: relative;
+}
+
+/* Subtle engineering-graph dot grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(140,132,120,0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ──────────────────────────────────────────
+   HEADER / NAV
+   ────────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 240, 231, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--fs);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.logo .dot { color: var(--accent); }
+
+.navlinks {
+  display: flex;
+  gap: 28px;
+}
+
+.navlinks a {
+  font-family: var(--fs);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.2s;
+}
+
+.navlinks a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.navlinks a:hover           { color: var(--ink); }
+.navlinks a:hover::after,
+.navlinks a:focus-visible::after { width: 100%; }
+.navlinks a:focus-visible   { outline: none; color: var(--ink); }
+
+/* ──────────────────────────────────────────
+   HERO
+   ────────────────────────────────────────── */
+.hero {
+  padding: 88px 0 76px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-eyebrow {
+  font-family: var(--fs);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both 0.05s;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 56px;
+  align-items: start;
+}
+
+h1 {
+  font-family: var(--fd);
+  font-weight: 300;
+  font-size: clamp(3.8rem, 9.5vw, 7.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  animation: fadeUp 0.65s ease both 0.12s;
+}
+
+.hero-tagline {
+  margin-top: 22px;
+  font-family: var(--fd);
+  font-size: 1.18rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mid);
+  max-width: 46ch;
+  line-height: 1.55;
+  animation: fadeUp 0.65s ease both 0.22s;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.65s ease both 0.32s;
+}
+
+.stat { display: flex; flex-direction: column; gap: 3px; }
+
+.stat-val {
+  font-family: var(--fd);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.stat-lbl {
+  font-family: var(--fs);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--soft);
+}
+
+.hero-photo-wrap {
+  animation: fadeUp 0.65s ease both 0.08s;
+}
+
+.hero-photo {
+  width: 190px;
+  height: 232px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Ccircle cx='40' cy='32' r='17' fill='%23D2CCC0'/%3E%3Cellipse cx='40' cy='82' rx='26' ry='22' fill='%23D2CCC0'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 80px;
+  position: relative;
+}
+
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(6%) contrast(1.04);
+  position: relative;
+}
+
+/* ──────────────────────────────────────────
+   SECTION FRAMEWORK
+   ────────────────────────────────────────── */
+section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+section:last-of-type { border-bottom: none; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.snum {
+  font-family: var(--fs);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.section-head h2 {
+  font-family: var(--fd);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+
+.stag {
+  font-family: var(--fs);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+/* ──────────────────────────────────────────
+   ABOUT
+   ────────────────────────────────────────── */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+}
+
+.about-text p {
+  color: var(--mid);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.about-text p:first-child {
+  font-family: var(--fd);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.58;
+  margin-bottom: 18px;
+}
+
+.info-list {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.info-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.info-list .lbl {
+  font-family: var(--fs);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.info-list .val {
+  font-size: 0.9rem;
+  color: var(--mid);
+}
+
+/* ──────────────────────────────────────────
+   TIMELINE
+   ────────────────────────────────────────── */
+.timeline { border-top: 1px solid var(--rule); }
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tl-year {
+  font-family: var(--fd);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.tl-year-sub {
+  font-family: var(--fs);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+  display: block;
+  margin-top: 5px;
+}
+
+.tl-body {
+  padding-left: 22px;
+  border-left: 1px solid var(--rule);
+  transition: border-left-color 0.2s;
+}
+
+.tl-row:hover .tl-body { border-left-color: var(--accent); }
+
+.tl-body h3 {
+  font-family: var(--fd);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.tl-body .org {
+  font-family: var(--fs);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+
+.tl-body p { color: var(--mid); font-size: 0.93rem; }
+
+/* ──────────────────────────────────────────
+   PROJECTS CATALOG
+   ────────────────────────────────────────── */
+.catalog { border-top: 1px solid var(--rule); }
+
+.proj-row {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 24px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  border-left: 2px solid transparent;
+  padding-left: 0;
+  transition: border-left-color 0.25s, padding-left 0.25s, background 0.25s;
+}
+
+.proj-row:hover {
+  border-left-color: var(--accent);
+  padding-left: 14px;
+  background: linear-gradient(to right, var(--accent-bg), transparent 80%);
+}
+
+.proj-code {
+  font-family: var(--fs);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  padding-top: 5px;
+}
+
+.proj-body h3 {
+  font-family: var(--fd);
+  font-weight: 600;
+  font-size: 1.28rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.proj-body p {
+  color: var(--mid);
+  font-size: 0.93rem;
+  max-width: 50ch;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.proj-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.proj-tags span {
+  font-family: var(--fs);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  color: var(--soft);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.proj-row:hover .proj-tags span {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.proj-ver {
+  text-align: right;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.proj-ver strong {
+  font-family: var(--fd);
+  font-size: 2.1rem;
+  font-weight: 300;
+  color: var(--ochre);
+  display: block;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.proj-ver span {
+  font-family: var(--fs);
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+
+/* ──────────────────────────────────────────
+   SKILLS & TRAINING
+   ────────────────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+
+.skill-group h4 {
+  font-family: var(--fs);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+
+.skill-group p { color: var(--mid); font-size: 0.93rem; }
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-row span {
+  font-family: var(--fs);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  color: var(--mid);
+  cursor: default;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.tag-row span:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ──────────────────────────────────────────
+   CONTACT
+   ────────────────────────────────────────── */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 60px;
+}
+
+.contact-headline {
+  font-family: var(--fd);
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+}
+
+.contact-headline em {
+  font-style: italic;
+  color: var(--mid);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-links a {
+  font-family: var(--fs);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--mid);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s;
+}
+
+.contact-links a::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+
+.contact-links a:hover              { color: var(--accent); }
+.contact-links a:hover::before      { width: 32px; }
+
+/* ──────────────────────────────────────────
+   FOOTER
+   ────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 24px 0 44px;
+  position: relative;
+  z-index: 1;
+}
+
+.foot-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foot-left {
+  font-family: var(--fs);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+}
+
+.foot-right {
+  font-family: var(--fd);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--soft);
+}
+
+/* ──────────────────────────────────────────
+   ANIMATIONS
+   ────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE
+   ────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .wrap, nav { padding: 0 20px; }
+
+  .hero { padding: 52px 0 48px; }
+  .hero-main { grid-template-columns: 1fr; gap: 28px; }
+  .hero-photo-wrap { order: -1; }
+  .hero-photo { width: 110px; height: 135px; }
+
+  .about-layout { grid-template-columns: 1fr; gap: 32px; }
+
+  .tl-row { grid-template-columns: 1fr; gap: 10px; }
+  .tl-body {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+
+  .proj-row { grid-template-columns: 1fr; gap: 10px; }
+  .proj-row:hover { padding-left: 0; }
+  .proj-ver { text-align: left; }
+
+  .skills-grid { grid-template-columns: 1fr; gap: 24px; }
+
+  .contact-layout { grid-template-columns: 1fr; gap: 28px; }
+
+  .stag { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">R<span class="dot">.</span>S<span class="dot">.</span>B<span class="dot">.</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">Karaikudi, Sivaganga &nbsp;&middot;&nbsp; Open to work</div>
+    <div class="hero-main">
+      <div class="hero-text">
+        <h1>R Siva<br>Sakthi<br>Bala</h1>
+        <p class="hero-tagline">
+          Aspiring CSE engineer with a foundation in embedded systems,
+          automation, and hands-on supervisory leadership.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-val">B.E. CSE</span>
+            <span class="stat-lbl">Expected 2028</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">DECE</span>
+            <span class="stat-lbl">Diploma, 2024</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">Supervisor</span>
+            <span class="stat-lbl">Honda Service, 2024–25</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo">
+          <img src="profile.jpg" alt="Portrait of R Siva Sakthi Bala">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <span class="snum">01</span>
+      <h2>About</h2>
+      <span class="stag">Personal record</span>
+    </div>
+    <div class="about-layout">
+      <div class="about-text">
+        <p>
+          A dynamic professional seeking a position that leverages strong skills within
+          a forward-thinking industry, with a focus on security and opportunities for
+          professional growth.
+        </p>
+        <p>
+          Committed to resourcefulness, innovation, and adaptability, with a strong
+          focus on contributing effectively to team objectives. As a Supervisor,
+          accomplished at meeting customer expectations and achieving company goals &mdash;
+          directing high-producing teams while developing lasting employee rapport, and
+          applying exceptional knowledge of cost-reduction methods and streamlined
+          production processes.
+        </p>
+        <p>
+          Eager to embrace challenges that foster personal and organisational development,
+          and dedicated to delivering excellence in every endeavour.
+        </p>
+      </div>
+      <ul class="info-list">
+        <li>
+          <span class="lbl">Address</span>
+          <span class="val">Karaikudi, Sivaganga, 630003</span>
+        </li>
+        <li>
+          <span class="lbl">Phone</span>
+          <span class="val">+91 82703 00243</span>
+        </li>
+        <li>
+          <span class="lbl">Email</span>
+          <span class="val">sivacreation6@gmail.com</span>
+        </li>
+        <li>
+          <span class="lbl">Languages</span>
+          <span class="val">Tamil, English</span>
+        </li>
+        <li>
+          <span class="lbl">Interests</span>
+          <span class="val">Listening to music, bike rides</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE + EDUCATION -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="snum">02</span>
+      <h2>Experience &amp; Education</h2>
+      <span class="stag">Timeline</span>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-row">
+        <div class="tl-year">
+          2024
+          <span class="tl-year-sub">Dec &ndash; Jul 2025</span>
+        </div>
+        <div class="tl-body">
+          <h3>Supervisor</h3>
+          <p class="org">Honda Service &mdash; Karaikudi, India</p>
+          <p>Led a team to meet customer expectations and company goals, focusing on
+          cost-reduction methods and streamlining production processes.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">
+          2028
+          <span class="tl-year-sub">Expected</span>
+        </div>
+        <div class="tl-body">
+          <h3>B.E. &mdash; Computer Science &amp; Engineering</h3>
+          <p class="org">Anna University &mdash; UCE Ramanathapuram</p>
+          <p>Undergraduate studies in computer science and engineering, currently in progress.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">
+          2024
+          <span class="tl-year-sub">Completed</span>
+        </div>
+        <div class="tl-body">
+          <h3>DECE &mdash; Diploma in Electronics &amp; Communication Engineering</h3>
+          <p class="org">Alagappa Government Polytechnic College</p>
+          <p>Built a foundation in electronics, communication systems, and embedded hardware design.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">
+          2021
+          <span class="tl-year-sub">Completed</span>
+        </div>
+        <div class="tl-body">
+          <h3>SSLC</h3>
+          <p class="org">Maharishi Vidhya Mandir Matric Hr. Sec. School</p>
+          <p>Completed secondary school education.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <span class="snum">03</span>
+      <h2>Projects</h2>
+      <span class="stag">Course catalog</span>
+    </div>
+    <div class="catalog">
+
+      <div class="proj-row">
+        <div class="proj-code">ECE-101</div>
+        <div class="proj-body">
+          <h3>Traffic Light with Arduino</h3>
+          <p>Designed and built a working traffic light control system using Arduino,
+          simulating real-world signal timing and sequencing logic.</p>
+          <div class="proj-tags">
+            <span>Arduino</span>
+            <span>Embedded C</span>
+            <span>Automation</span>
+          </div>
+        </div>
+        <div class="proj-ver"><strong>v1.0</strong><span>Hardware project</span></div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-code">ECE-102</div>
+        <div class="proj-body">
+          <h3>Automatic Street Light with IR</h3>
+          <p>Built an automatic street lighting system using IR sensors to detect
+          motion and ambient light, switching lights on and off without manual control.</p>
+          <div class="proj-tags">
+            <span>Arduino</span>
+            <span>IR Sensors</span>
+            <span>Automation</span>
+          </div>
+        </div>
+        <div class="proj-ver"><strong>v1.0</strong><span>Hardware project</span></div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-code">ECE-205</div>
+        <div class="proj-body">
+          <h3>Solar-Based Street Light with Arduino</h3>
+          <p>Developed a solar-powered street light system that charges during the day
+          and automatically illuminates at night, combining renewable energy with
+          automated control.</p>
+          <div class="proj-tags">
+            <span>Arduino</span>
+            <span>Solar Power</span>
+            <span>Renewable Energy</span>
+          </div>
+        </div>
+        <div class="proj-ver"><strong>v1.0</strong><span>Hardware project</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <span class="snum">04</span>
+      <h2>Skills &amp; Training</h2>
+      <span class="stag">Toolkit</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Personal Skills</h4>
+        <p>Ability to complete tasks within deadlines, sincere and hardworking,
+        with a strong focus on team objectives and reliability.</p>
+      </div>
+      <div class="skill-group">
+        <h4>Implant Training</h4>
+        <p>Completed implant training at BSNL Telecommunications, Karaikudi &mdash;
+        gaining exposure to real-world telecommunications infrastructure and systems.</p>
+      </div>
+    </div>
+    <div class="tag-row">
+      <span>Arduino</span>
+      <span>Embedded Systems</span>
+      <span>Electronics</span>
+      <span>Team Supervision</span>
+      <span>Process Improvement</span>
+      <span>Tamil</span>
+      <span>English</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <span class="snum">05</span>
+      <h2>Contact</h2>
+      <span class="stag">Get in touch</span>
+    </div>
+    <div class="contact-layout">
+      <p class="contact-headline">
+        Let&rsquo;s talk about an <em>opportunity</em>,
+        a project, or just say hi.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:sivacreation6@gmail.com">sivacreation6@gmail.com</a>
+        <a href="tel:+918270300243">+91 82703 00243</a>
+        <a>Karaikudi, Sivaganga, India</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.wrap -->
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <span class="foot-left">R Siva Sakthi Bala &middot; Updated 2026</span>
+      <span class="foot-right">Portfolio &mdash; crafted with precision</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
